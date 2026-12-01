@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-tender-requirements-hero-en-dark.webp">
-  <img src="docs/assets/dsh-tender-requirements-hero-en-light.webp" width="100%" alt="Faixa do dsh-tender-requirements: à esquerda o nome e duas linhas de valor; à direita o anexo inicial de duas colunas do exemplo sintético (prazo, garantia, validade, teto, selagem, cópias) e as filas A 8 / B 2 / C 1, em que uma cláusula com «原则上» mantém deliverable=false.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-hero-en-light.webp" width="100%" alt="Faixa do dsh-tender-requirements: à esquerda o nome e duas linhas de valor; à direita o anexo inicial de duas colunas do exemplo sintético (prazo, garantia, validade, teto, selagem, cópias) e as filas A 8 / B 2 / C 1, em que uma cláusula com «原则上» mantém deliverable=false.">
 </picture>
 
 # dsh-tender-requirements
@@ -39,11 +39,11 @@ dsh plugin --profile <name> add dsh-tender-requirements
 `dsh-tender-requirements` é um extrator local somente de leitura, não um revisor. Ele abre o `.docx` que você entrega, emparelha as linhas de um anexo inicial de duas colunas, procura depois a lista de composição da proposta e o número de cópias no corpo e, por fim, emite um relatório com procedência, confiança e motivo para cada item. Itens não encontrados também são impressos, e dizem «não recuperado» em vez de «o caderno não diz». Sem chamada ao modelo, sem rede e sem uma segunda cópia dos dados.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-tender-requirements-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-tender-requirements-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-tender-requirements: à esquerda um .docx lido por tabelas e parágrafos; acima ao centro a grelha de nove itens (6 recuperados / 3 não recuperados), a lista de composição de 6 entradas e as cópias 1 original / 4 cópias; abaixo ao centro seis famílias de redação por dois portões de evidência (literal e sem matizes, depois secção vinculativa), com as chaves do anexo inicial numa derivação tracejada para A; à direita a ordem do relatório C → A → B: C requer tratamento 1 (com «原则上»), A entregue 8, B por confirmar 2, e C não vazio deixa deliverable=false; a rede COV-01…COV-10 marca 6 acertos e 4 falhas.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-tender-requirements: à esquerda um .docx lido por tabelas e parágrafos; acima ao centro a grelha de nove itens (6 recuperados / 3 não recuperados), a lista de composição de 6 entradas e as cópias 1 original / 4 cópias; abaixo ao centro seis famílias de redação por dois portões de evidência (literal e sem matizes, depois secção vinculativa), com as chaves do anexo inicial numa derivação tracejada para A; à direita a ordem do relatório C → A → B: C requer tratamento 1 (com «原则上»), A entregue 8, B por confirmar 2, e C não vazio deixa deliverable=false; a rede COV-01…COV-10 marca 6 acertos e 4 falhas.">
 </picture>
 
-![dsh-tender-requirements: execução real de terminal](docs/assets/dsh-tender-requirements-demo.gif)
+![dsh-tender-requirements: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-tender-requirements-hero-en-dark.webp">
-  <img src="docs/assets/dsh-tender-requirements-hero-en-light.webp" width="100%" alt="dsh-tender-requirements banner: the plugin name and two value lines on the left; on the right the synthetic sample's two-column front appendix (deadline, deposit, validity, ceiling, sealing, copies) and the A 8 / B 2 / C 1 queues, where one clause hedged with a Chinese hedge word keeps deliverable=false.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-hero-en-light.webp" width="100%" alt="dsh-tender-requirements banner: the plugin name and two value lines on the left; on the right the synthetic sample's two-column front appendix (deadline, deposit, validity, ceiling, sealing, copies) and the A 8 / B 2 / C 1 queues, where one clause hedged with a Chinese hedge word keeps deliverable=false.">
 </picture>
 
 # dsh-tender-requirements
@@ -41,8 +41,8 @@ dsh plugin --profile <name> add dsh-tender-requirements
 `dsh-tender-requirements` is a read-only local extractor, not a reviewer. It opens the `.docx` you give it, pairs the rows of a two-column front appendix, then finds the bid-document composition list and copy counts in the body, and finally emits a report with provenance, confidence and a reason for every item. Items that were not found are printed too, and they say "not retrieved" rather than "the document does not say". No model call, no network request and no second copy of the data.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-tender-requirements-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-tender-requirements-flow-v5-light.svg" width="100%" alt="dsh-tender-requirements structure: on the left a .docx read through tables and paragraphs; top centre the nine-item grid (6 retrieved / 3 not retrieved), the six-entry composition list and copies 1 original / 4 duplicates; bottom centre six wording families through two evidence gates (verbatim and unhedged, then binding section), with front-appendix keys taking a dashed bypass into A; on the right the report order C → A → B: C must handle 1 (hedged by a Chinese modifier), A delivered 8, B needs review 2, so C non-empty keeps deliverable=false; the COV-01…COV-10 coverage ribbon reports 6 hit and 4 miss.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-flow-v5-light.svg" width="100%" alt="dsh-tender-requirements structure: on the left a .docx read through tables and paragraphs; top centre the nine-item grid (6 retrieved / 3 not retrieved), the six-entry composition list and copies 1 original / 4 duplicates; bottom centre six wording families through two evidence gates (verbatim and unhedged, then binding section), with front-appendix keys taking a dashed bypass into A; on the right the report order C → A → B: C must handle 1 (hedged by a Chinese modifier), A delivered 8, B needs review 2, so C non-empty keeps deliverable=false; the COV-01…COV-10 coverage ribbon reports 6 hit and 4 miss.">
 </picture>
 
 ## Three-step setup
@@ -110,7 +110,7 @@ Rejection clauses do not rely on one keyword table: the spec's controlled compar
 
 ### Examples
 
-![dsh-tender-requirements: real terminal run](docs/assets/dsh-tender-requirements-demo.gif)
+![dsh-tender-requirements: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

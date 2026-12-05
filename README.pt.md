@@ -11,7 +11,7 @@
 
 Um extrator local para responsáveis de proposta e agentes de licitação: lê o anexo inicial e o corpo de um `.docx`, reporta prazo, garantia, validade, teto, composição da proposta e número de originais e cópias, e empacota tudo nas filas entregue / a confirmar / a resolver.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

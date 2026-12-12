@@ -7,13 +7,13 @@
 
 # dsh-tender-requirements
 
-当前版本 `0.2.8`。
+当前版本 `0.2.9`。
 
 **把一份招标文件拆成可复核的要点清单——每一项都告诉你检索到什么、还缺什么。**
 
 面向投标专员与招标代理的本地抽取插件：读 `.docx` 的前附表与正文，给出时间、保证金、有效期、最高限价、投标文件组成和正副本份数，再按「可交付 / 待确认 / 必须处理」三队列装进 RequirementsPack。
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-alpha.1`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

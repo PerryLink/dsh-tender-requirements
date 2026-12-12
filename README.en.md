@@ -7,13 +7,13 @@
 
 # dsh-tender-requirements
 
-Current version `0.2.8`.
+Current version `0.2.9`.
 
 **Turn one tender document into a reviewable checklist — every item says what was retrieved and what is still missing.**
 
 A local extractor for bid managers and tender agents: read the front appendix and body of a `.docx`, report the deadline, deposit, validity, ceiling, bid composition and copy counts, then pack them into the delivered / needs-confirmation / must-handle queues.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Last verified on DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

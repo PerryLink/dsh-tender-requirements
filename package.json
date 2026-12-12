@@ -1,6 +1,6 @@
 {
   "name": "dsh-tender-requirements",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "description": "从招标文件抽取关键信息：前附表的时间与保证金、投标文件组成与份数，并逐项报告是否检索到。",
   "type": "module",
   "main": "lib/index.mjs",
@@ -101,13 +101,13 @@
     "@deepseek-ai/schemastery": "^3.18.2 || ~3.20.0-alpha.3"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.0-alpha.3",
-    "@deepseek-ai/dsh-package-manifest": "0.2.3-alpha.4",
-    "@deepseek-ai/dsh-tools": "0.2.3-alpha.4",
-    "@deepseek-ai/schemastery": "3.20.0-alpha.3",
+    "@deepseek-ai/cordis": "4.2.0-alpha.4",
+    "@deepseek-ai/dsh-package-manifest": "0.3.0-alpha.1",
+    "@deepseek-ai/dsh-tools": "0.3.0-alpha.1",
+    "@deepseek-ai/schemastery": "3.20.0-alpha.4",
     "@types/node": "^22.20.1",
     "vitest": "^3.2.7",
-    "@deepseek-ai/dsh-working-directory": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-working-directory": "0.3.0-alpha.1",
     "tsdown": "^0.23.1",
     "typescript": "^5.9.3"
   },

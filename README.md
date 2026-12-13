@@ -53,12 +53,12 @@ dsh plugin --profile <name> add dsh-tender-requirements
 1. **安装**（npm 通道；也可从 git 或 tarball 装）：
 
    ```sh
-   # npm 通道（已发布 0.2.6）
+   # npm 通道（npm 发布滞后：registry latest=0.2.7，截至 2026-12-14；本地版本 0.2.13 已发布 GitHub Release，待 npm 通道恢复后跟进）
    dsh plugin --profile web add dsh-tender-requirements
    # git 通道（最新 main）
    dsh plugin --profile web add github:PerryLink/dsh-tender-requirements
    # tarball 通道：本仓库 pnpm pack 后
-   dsh plugin --profile web add ./dsh-tender-requirements-0.2.6.tgz
+   dsh plugin --profile web add ./dsh-tender-requirements-<version>.tgz
    ```
 
    安装后 profile 会通过 `cordis.patch.yml` 插入一行 `dsh-tender-requirements`，工具名是 `tender_requirements`。
@@ -289,7 +289,7 @@ C 里是工具抽不出来或表述非绝对的条款；只要 C 非空，`deliv
 
 ## 生态与质量
 
-- [npm 包页](https://www.npmjs.com/package/dsh-tender-requirements)（0.2.6）
+- [npm 包页](https://www.npmjs.com/package/dsh-tender-requirements)（npm registry latest=0.2.7，截至 2026-12-14）
 - [dshfind 插件页](https://dshfind.com/plugins/PerryLink/dsh-tender-requirements)（安装量与排名）
 - [OpenSSF Scorecard 报告](https://securityscorecards.dev/viewer/?uri=github.com/PerryLink/dsh-tender-requirements)（由 [.github/workflows/scorecard.yml](.github/workflows/scorecard.yml) 驱动）
 - **质量门禁**：`typecheck` · `vitest`（覆盖抽取、三队列、边界语义与版本同步）· `verify:self-contained` · `check:lockfile` · `check:readmes` · `check:citations`，全部在 CI 中执行

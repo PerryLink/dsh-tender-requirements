@@ -53,12 +53,12 @@ dsh plugin --profile <name> add dsh-tender-requirements
 1. **Instale** (canal npm; git e tarball também funcionam):
 
    ```sh
-   # canal npm (0.2.6 publicada)
+   # canal npm (atraso de publicação no npm: latest do registry=0.2.7 (em 2026-12-14); a versão local 0.2.13 está publicada como GitHub Release, pendente da recuperação do canal npm)
    dsh plugin --profile web add dsh-tender-requirements
    # canal git (main mais recente)
    dsh plugin --profile web add github:PerryLink/dsh-tender-requirements
    # canal tarball: após pnpm pack neste repositório
-   dsh plugin --profile web add ./dsh-tender-requirements-0.2.6.tgz
+   dsh plugin --profile web add ./dsh-tender-requirements-<version>.tgz
    ```
 
    O perfil insere uma linha `dsh-tender-requirements` via `cordis.patch.yml`; a ferramenta se chama `tender_requirements`.
@@ -281,7 +281,7 @@ Evidência estática: `pnpm run verify:self-contained` e `pnpm run check:lockfil
 
 ## Ecossistema e qualidade
 
-- [Pacote npm](https://www.npmjs.com/package/dsh-tender-requirements) (0.2.6)
+- [Pacote npm](https://www.npmjs.com/package/dsh-tender-requirements) (npm registry latest=0.2.7 em 2026-12-14)
 - [Página no dshfind](https://dshfind.com/plugins/PerryLink/dsh-tender-requirements) (instalações e ranking)
 - [Relatório OpenSSF Scorecard](https://securityscorecards.dev/viewer/?uri=github.com/PerryLink/dsh-tender-requirements) (movido por [.github/workflows/scorecard.yml](.github/workflows/scorecard.yml))
 - **Portões de qualidade**: `typecheck` · `vitest` (extração, filas, semântica de limites e sincronia de versão) · `verify:self-contained` · `check:lockfile` · `check:readmes` · `check:citations`, todos no CI

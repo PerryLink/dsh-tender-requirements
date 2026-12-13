@@ -53,12 +53,12 @@ dsh plugin --profile <name> add dsh-tender-requirements
 1. **इंस्टॉल करें** (npm चैनल; git और tarball भी चलते हैं):
 
    ```sh
-   # npm चैनल (0.2.6 प्रकाशित)
+   # npm चैनल (npm प्रकाशन विलंब: registry latest=0.2.7 (2026-12-14 तक); स्थानीय संस्करण 0.2.13 GitHub Release के रूप में प्रकाशित है, npm चैनल बहाल होने पर आगे बढ़ाया जाएगा)
    dsh plugin --profile web add dsh-tender-requirements
    # git चैनल (नवीनतम main)
    dsh plugin --profile web add github:PerryLink/dsh-tender-requirements
    # tarball चैनल: इस रेपो में pnpm pack के बाद
-   dsh plugin --profile web add ./dsh-tender-requirements-0.2.6.tgz
+   dsh plugin --profile web add ./dsh-tender-requirements-<version>.tgz
    ```
 
    प्रोफ़ाइल `cordis.patch.yml` के ज़रिए `dsh-tender-requirements` पंक्ति जोड़ती है; टूल का नाम `tender_requirements` है।
@@ -281,7 +281,7 @@ C में वे खंड हैं जो टूल निकाल नह�
 
 ## इकोसिस्टम और गुणवत्ता
 
-- [npm पैकेज](https://www.npmjs.com/package/dsh-tender-requirements) (0.2.6)
+- [npm पैकेज](https://www.npmjs.com/package/dsh-tender-requirements) (npm registry latest=0.2.7, 2026-12-14 तक)
 - [dshfind प्लगइन पृष्ठ](https://dshfind.com/plugins/PerryLink/dsh-tender-requirements) (इंस्टॉल और रैंकिंग)
 - [OpenSSF Scorecard रिपोर्ट](https://securityscorecards.dev/viewer/?uri=github.com/PerryLink/dsh-tender-requirements) ([.github/workflows/scorecard.yml](.github/workflows/scorecard.yml) से संचालित)
 - **गुणवत्ता गेट**: `typecheck` · `vitest` (निष्कर्षण, कतारें, सीमा-अर्थ और संस्करण तालमेल) · `verify:self-contained` · `check:lockfile` · `check:readmes` · `check:citations`, सभी CI में

@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-hero-zh-light.webp" width="100%" alt="dsh-tender-requirements 横幅：左侧是插件名与两句价值说明；右侧是合成样例的两列前附表（投标截止、保证金、有效期、最高限价、密封、份数）与 A 交付 8 / B 待确认 2 / C 必须处理 1 三队列，C 中一条含「原则上」的条款使 deliverable=false。">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-tool-card-2026-12-13.png" width="100%" alt="dsh-tender-requirements 真实工具结果卡片：DeepSeek Harness Web UI 中 tender_requirements 工具调用展开后的输入参数与真实输出">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>tender_requirements</code> 工具结果的真实渲染——输入是 <code>samples/quickstart/input/tender-sample.docx</code>，输出是工具真实生成的 RequirementsPack 清单（抽到 6 条、缺 3 条、组成项 6 条；队列 A 交付 8 · B 待确认 2 · C 必须处理 1；交付状态"未完成体检"，C 队列的 <code>TRQ-REJ-005</code> 因原文含"原则上"需人工补录）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-tender-requirements
 
-当前版本 `0.2.12`。
+当前版本 `0.2.13`。
 
 **把一份招标文件拆成可复核的要点清单——每一项都告诉你检索到什么、还缺什么。**
 
@@ -325,6 +324,8 @@ node samples/quickstart/run.mjs --check   # 先 build
 | `samples/quickstart/` | 可复跑的合成样例 |
 | `tests/` | vitest 测试与 `.docx` fixture |
 | `scripts/` | 机械门禁与配图脚本 |
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-tender-requirements-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成：Python + Pillow 生成深浅双版 hero WebP，手写深浅双版结构 SVG，文件名以 `dsh-tender-requirements-` 开头；可重复执行：`python scripts/gen-readme-assets.py`。
 

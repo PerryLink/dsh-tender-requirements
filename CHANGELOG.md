@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.13] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-tender-requirements-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `tender_requirements` output on `samples/quickstart/input/tender-sample.docx` (6 requirements found, 3 missing, 6 composition items; queues A 8 / B 2 / C 1; deliverable false, C queue non-empty). `capture.json` and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version lines synced to 0.2.13 (the Spanish / Portuguese / Hindi READMEs gain their missing current-version line); `src/version.ts` and the rebuilt `lib` carry the same version (the version-sync test stays green). Generated banner/flow/demo images stay in docs/assets. No API/behaviour change.
+
 ## [0.2.12] - 2026-12-13
 
 ### Changed

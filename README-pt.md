@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-hero-en-light.webp" width="100%" alt="Faixa do dsh-tender-requirements: à esquerda o nome e duas linhas de valor; à direita o anexo inicial de duas colunas do exemplo sintético (prazo, garantia, validade, teto, selagem, cópias) e as filas A 8 / B 2 / C 1, em que uma cláusula com «原则上» mantém deliverable=false.">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-tender-requirements: a chamada tender_requirements expandida na interface web do DeepSeek Harness, com os argumentos de entrada e a saída real">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>tender_requirements</code> — <code>samples/quickstart/input/tender-sample.docx</code> como entrada e a lista RequirementsPack real da ferramenta como saída (6 requisitos encontrados, 3 faltantes, 6 itens de composição; filas A entregue 8 · B a confirmar 2 · C a resolver 1; entregável falso porque a fila C não está vazia e <code>TRQ-REJ-005</code> exige preenchimento manual pelo seu "em princípio"). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-tender-requirements
+
+Versão atual `0.2.13`.
 
 **Transforma um caderno de encargos numa lista de pontos revisável: cada item diz o que foi recuperado e o que falta.**
 
@@ -315,6 +316,8 @@ Estrutura de diretórios:
 | `samples/quickstart/` | Amostra sintética repetível |
 | `tests/` | Suítes vitest e o fixture `.docx` |
 | `scripts/` | Portões mecânicos e gerador de imagens |
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-tender-requirements-tool-card-2026-12-13.png`: a saída real da ferramenta sobre a amostra incluída em `samples/quickstart` foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
 
 As imagens são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py): Python + Pillow para os hero WebP claro/escuro e SVG estruturais escritos à mão (os nomes começam por `dsh-tender-requirements-`). Rode de novo com `python scripts/gen-readme-assets.py`.
 

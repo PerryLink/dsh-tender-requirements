@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-hero-en-light.webp" width="100%" alt="dsh-tender-requirements बैनर: बाईं ओर प्लगइन का नाम और दो मूल्य-पंक्तियाँ; दाईं ओर संश्लेषित नमूने का दो-कॉलम अग्र-परिशिष्ट (समय-सीमा, जमानत, वैधता, अधिकतम मूल्य, सीलिंग, प्रतियाँ) और A 8 / B 2 / C 1 कतारें, जहाँ «原则上» वाला एक खंड deliverable=false रखता है।">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-tool-card-2026-12-13.png" width="100%" alt="dsh-tender-requirements का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में tender_requirements कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल का वास्तविक आउटपुट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>tender_requirements</code> टूल-परिणाम का Web UI रेंडर — इनपुट में <code>samples/quickstart/input/tender-sample.docx</code> और आउटपुट में टूल की वास्तविक RequirementsPack सूची (6 आवश्यकताएँ मिलीं, 3 अनुपलब्ध, 6 संरचना मदें; कतारें A सौंपी 8 · B पुष्टि बाकी 2 · C अनिवार्य रूप से निपटाना 1; डिलीवरेबल false क्योंकि C कतार खाली नहीं और <code>TRQ-REJ-005</code> को "सैद्धांतिक रूप से" के कारण हाथ से भरना है)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-tender-requirements
+
+वर्तमान संस्करण `0.2.13`।
 
 **एक निविदा दस्तावेज़ को समीक्षा-योग्य चेकलिस्ट में बदलें — हर मद बताती है क्या मिला और क्या अभी बाकी है।**
 
@@ -315,6 +316,8 @@ node samples/quickstart/run.mjs --check   # build के बाद
 | `samples/quickstart/` | दोहराने योग्य संश्लेषित नमूना |
 | `tests/` | vitest सूट और `.docx` fixture |
 | `scripts/` | यांत्रिक गेट और चित्र जनरेटर |
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-tender-requirements-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से क्रमानुसार बनते हैं: Python + Pillow से हल्के/गहरे hero WebP और हस्तलिखित हल्के/गहरे संरचना SVG, फ़ाइल नाम `dsh-tender-requirements-` से शुरू होते हैं; दोबारा चलाने के लिए `python scripts/gen-readme-assets.py`।
 

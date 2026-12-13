@@ -16,5 +16,45 @@
     "gifSeconds": 4
   },
   "illustrative": true,
-  "illustrativeNote": "Images are illustrative mockups rendered from real command output, not screenshots."
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-tender-requirements-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T14:45:35.761Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-tender-requirements-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-vv/toolview-tender-requirements-20261213/session.v4.jsonl",
+      "tool": "tender_requirements",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-vv/spec-dsh-tender-requirements.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-vv/scripts/capture-real-v4.mjs <token-url-file> toolview-tender-requirements-20261213 tender_requirements docs/assets/dsh-tender-requirements-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"tender_requirements\"]",
+        "card_state_ok": "[data-tool=\"tender_requirements\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"tender_requirements\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares exactly 1 real tool call; the capture targets its single [data-tool=\"tender_requirements\"] card",
+        "card data-state == \"ok\"; the turn activity group \"tools\" (\"已调用工具\") is expanded",
+        "card innerText contains \"tender_requirements\" and the real sample path samples/quickstart/input/tender-sample.docx",
+        "output section is the tool's real render() text, starting with \"# 招标要求清单（RequirementsPack）\"",
+        "output contains \"队列：A 交付 8 · B 待确认 2 · C 必须处理 1\" and \"交付状态：**未完成体检**（C 队列非空）\"",
+        "output contains the C / A / B queue items (TRQ-REJ-005, TRQ-REJ-002, TRQ-REJ-001) plus the 覆盖网 and 边界 sections",
+        "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+      ],
+      "image_sha256": "f532b510706b872076fde3912884c66ef44f793fd3b8c4500c20a5266be12e2c",
+      "image_bytes": 117916,
+      "alt": "dsh-tender-requirements real tool-result card: the tender_requirements call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the tender_requirements tool result from a fixture session built with the plugin's real output on samples/quickstart/input/tender-sample.docx (6 requirements found, 3 missing, 6 composition items; queues A delivered 8 / B to confirm 2 / C must handle 1; deliverable false because the C queue is non-empty and TRQ-REJ-005 needs manual completion). Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-tender-requirements-tool-card-2026-12-13.png"
 }

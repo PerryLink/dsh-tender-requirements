@@ -7,7 +7,7 @@
 
 # dsh-tender-requirements
 
-Current version `0.2.11`.
+Current version `0.2.12`.
 
 **Turn one tender document into a reviewable checklist — every item says what was retrieved and what is still missing.**
 
@@ -110,9 +110,9 @@ Rejection clauses do not rely on one keyword table: the spec's controlled compar
 
 ### Examples
 
-![dsh-tender-requirements: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-demo.gif)
+![dsh-tender-requirements: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 The output below comes from the synthetic sample in this repository; run `pnpm run build`, then `node samples/quickstart/run.mjs`.
 

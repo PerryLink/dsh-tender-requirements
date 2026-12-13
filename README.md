@@ -7,7 +7,7 @@
 
 # dsh-tender-requirements
 
-当前版本 `0.2.11`。
+当前版本 `0.2.12`。
 
 **把一份招标文件拆成可复核的要点清单——每一项都告诉你检索到什么、还缺什么。**
 
@@ -38,9 +38,9 @@ dsh plugin --profile <name> add dsh-tender-requirements
 
 ## 它是什么
 
-![dsh-tender-requirements 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-demo.gif)
+![dsh-tender-requirements 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-tender-requirements` 是一个只读的本地抽取器，不是审阅器。它打开你给的 `.docx`，把前附表中的两列表格逐行配对，再从正文里找投标文件组成清单与份数，最后输出一份带出处、置信度和理由的报告。找不到的项也会打印，并明确写「未检索到」而不是「文件里没有」。整个过程不调用模型、不联网、不写第二份数据。
 

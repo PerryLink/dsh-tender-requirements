@@ -9,6 +9,7 @@ import { renderMarkdown } from './report.ts'
 import { buildPack } from './requirements.ts'
 import { renderPack } from './pack-report.ts'
 import { VERSION, RULES_VERSION } from './version.ts'
+import { rawDocxText } from './raw-docx.ts'
 
 export const name = 'dsh-tender-requirements'
 export const inject = ['tools']
@@ -88,6 +89,7 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
         const buffer = await readFile(path)
         exec.signal.throwIfAborted()
         const extraction = extract(buffer, path)
+        const rawText = rawDocxText(buffer)
         const found = extraction.items.filter((item) => item.value !== '')
 
         if (args.mode === 'extract') {
@@ -112,7 +114,7 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
           plugin: name,
           version: VERSION,
           rulesVersion: RULES_VERSION,
-        })
+        }, rawText)
         return {
           plugin: name,
           target: path,

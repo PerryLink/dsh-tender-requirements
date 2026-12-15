@@ -17,7 +17,7 @@ Um extrator local para responsáveis de proposta e agentes de licitação: lê o
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
 [![npm](https://img.shields.io/npm/v/dsh-tender-requirements?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-tender-requirements)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-tender-requirements/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-tender-requirements/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibilidade)
@@ -131,9 +131,9 @@ queues: a=8 b=2 c=1
 
 | Fila | Significado | Condição de entrada |
 |---|---|---|
-| A entregue | Citado literalmente, numa seção vinculante, sem hedge | Acerto de uma das seis famílias + seção como instruções aos licitantes ou método de avaliação, sem palavra de hedge |
+| A entregue | Frase original extraída, numa seção vinculante, sem hedge | Acerto de uma das seis famílias + seção como instruções aos licitantes ou método de avaliação, sem palavra de hedge; a citação é cortada do parágrafo extraído e, quando o .docx original é fornecido, é novamente verificada de forma independente contra `word/document.xml` (`quoteVerified=true` significa que passou) |
 | B a confirmar | A citação existe, mas a evidência estrutural é fraca | Acerto de uma das seis famílias fora de uma seção vinculante |
-| C a resolver | Não extraível ou não é afirmação absoluta | Um hedge como «em princípio», «geralmente», «pode», «conforme o caso», «se necessário» ou «a critério», ou ausência de correspondência literal |
+| C a resolver | Não é afirmação absoluta | Um hedge como «em princípio», «geralmente», «pode», «conforme o caso», «se necessário» ou «a critério», ou a citação não passou na verificação contra o XML original; a citação continua a vir da frase extraída, mas a sua força exige confirmação humana |
 
 `deliverable` só é `true` quando C está vazia; as filas são três forças de evidência, não três prioridades.
 
@@ -204,7 +204,7 @@ Não. «Não recuperado» só significa que esta execução não encontrou o ite
 <details>
 <summary>O que significa «concluído só quando C está vazia»?</summary>
 
-C contém as cláusulas que a ferramenta não conseguiu extrair ou que não são afirmações absolutas. Enquanto C não estiver vazia, `deliverable` é `false` e o cabeçalho do relatório diz que a verificação está incompleta. Complete C à mão e rode de novo antes de considerar o pacote fechado. Uma lista única fundida deixaria a ferramenta dizer «não há problemas» quando só achou a parte citável — é exatamente isso que as três filas evitam.
+C contém as cláusulas com hedges que não são afirmações absolutas, ou cuja citação não passou na verificação XML do .docx original; a citação continua a vir do parágrafo extraído, mas a sua força ou proveniência exige confirmação humana. Enquanto C não estiver vazia, `deliverable` é `false` e o cabeçalho do relatório diz que a verificação está incompleta. Confirme ou complete C à mão e rode de novo antes de considerar o pacote fechado. Uma lista única fundida deixaria a ferramenta dizer «não há problemas» quando só achou a parte citável — é exatamente isso que as três filas evitam.
 
 </details>
 
@@ -225,7 +225,7 @@ Não há chamada ao modelo; o tempo vai para descompactar o `.docx` e ler as tab
 ## Resolução de problemas
 
 - **Instala, mas a ferramenta não aparece**: confira se `main` resolve para `lib/index.mjs` e se `pnpm run build` gerou `lib/` (a saída de build não é versionada).
-- **`dsh plugin add` recusa o pacote**: a linha do host precisa estar em `>=0.2.1-0 <0.3.0`; fora dessa faixa, conceda uma isenção explícita em vez de forçar um núcleo antigo.
+- **`dsh plugin add` recusa o pacote**: a linha do host precisa estar em `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`; fora dessa faixa, conceda uma isenção explícita em vez de forçar um núcleo antigo.
 - **Um item nunca é extraído**: veja se a entrada correspondente em `coverage.topics` tem `hit: false` e leia `notes`; se for o anexo inicial, confirme que é uma tabela de exatamente duas colunas.
 - **Reporta que não há tabela legível**: o arquivo pode não ser um `.docx` ou o anexo inicial pode não ser uma tabela; esta ferramenta não faz OCR de digitalizações.
 - **O antigo array `skipped`**: pertence à família de verificadores de regras; este pacote é um extrator e não produz `skipped`; a informação equivalente está em `coverage.topics` e `notes`.
@@ -273,7 +273,7 @@ Evidência estática: `pnpm run verify:self-contained` e `pnpm run check:lockfil
 
 | Dimensão | Estado |
 |---|---|
-| Harness | `>=0.2.1-0 <0.3.0` (`engines.dsh` do package.json); o peer `@deepseek-ai/dsh-tools` cobre `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` |
+| Harness | `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` (`engines.dsh` do package.json); o peer `@deepseek-ai/dsh-tools` cobre `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | onde o DSH rodar (ESM puro; sem código nativo, sem rede, sem chamada ao modelo) |
 | Modelo | não exige capacidade de modelo; a extração é totalmente local |

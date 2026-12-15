@@ -17,7 +17,7 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-tender-requirements?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-tender-requirements)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-tender-requirements/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-tender-requirements/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibility)
@@ -41,7 +41,7 @@ dsh plugin --profile <name> add dsh-tender-requirements
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-flow-v5-light.svg" width="100%" alt="dsh-tender-requirements structure: on the left a .docx read through tables and paragraphs; top centre the nine-item grid (6 retrieved / 3 not retrieved), the six-entry composition list and copies 1 original / 4 duplicates; bottom centre six wording families through two evidence gates (verbatim and unhedged, then binding section), with front-appendix keys taking a dashed bypass into A; on the right the report order C → A → B: C must handle 1 (hedged by a Chinese modifier), A delivered 8, B needs review 2, so C non-empty keeps deliverable=false; the COV-01…COV-10 coverage ribbon reports 6 hit and 4 miss.">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-flow-v5-light.svg" width="100%" alt="dsh-tender-requirements structure: on the left a .docx read through tables and paragraphs; top centre the nine-item grid (6 retrieved / 3 not retrieved), the six-entry composition list and copies 1 original / 4 duplicates; bottom centre six wording families through two evidence gates (exact sentence slice and unhedged, then binding section), with front-appendix keys taking a dashed bypass into A; on the right the report order C → A → B: C must handle 1 (hedged by a Chinese modifier), A delivered 8, B needs review 2, so C non-empty keeps deliverable=false; the COV-01…COV-10 coverage ribbon reports 6 hit and 4 miss.">
 </picture>
 
 ## Three-step setup
@@ -131,9 +131,9 @@ queues: a=8 b=2 c=1
 
 | Queue | Meaning | Entry condition |
 |---|---|---|
-| A delivered | Quoted verbatim, in a binding section, no hedge | Six-family keyword hit + a section such as bidder instructions or evaluation method, with no hedge word |
+| A delivered | Extracted body sentence, in a binding section, no hedge | Six-family keyword hit + a section such as bidder instructions or evaluation method, with no hedge word; the quote is sliced from the extracted paragraph and, when the original .docx is supplied, independently re-checked against `word/document.xml` (`quoteVerified=true` means the check passed) |
 | B needs confirmation | The quote exists, but structural evidence is weak | Six-family keyword hit outside a binding section |
-| C must handle | Not extractable, or not an absolute statement | A hedge such as "in principle", "generally", "may", "as appropriate", "if necessary" or "at discretion", or no verbatim match |
+| C must handle | Not an absolute statement | A hedge such as "in principle", "generally", "may", "as appropriate", "if necessary" or "at discretion", or the quote failed the raw-XML re-check; the quote still comes from the extracted sentence, but its force needs human confirmation |
 
 `deliverable` is `true` only when C is empty; the queues are three strengths of evidence, not three priorities.
 
@@ -204,7 +204,7 @@ No. "Not retrieved" only means this run did not match the item in a front-append
 <details>
 <summary>What does "finished only when C is empty" mean?</summary>
 
-C holds clauses the tool could not extract or that are not absolute statements. While C is non-empty, `deliverable` is `false` and the report header says the check is unfinished. Merge C by hand and re-run before calling the pack complete. A single merged list would let a tool say "no problems" when it only found the quotable part — which is exactly what the three queues prevent.
+C holds clauses with hedges that are not absolute statements, or clauses whose quote failed the raw .docx XML re-check. Their quotes are still sliced from the extracted sentences, but their force (or provenance) needs human confirmation. While C is non-empty, `deliverable` is `false` and the report header says the check is unfinished. Confirm or complete C by hand and re-run before calling the pack complete. A single merged list would let a tool say "no problems" when it only found the quotable part — which is exactly what the three queues prevent.
 
 </details>
 
@@ -225,7 +225,7 @@ There is no model call; time goes into unzipping the `.docx` and reading tables 
 ## Troubleshooting
 
 - **It installs but the tool never appears**: check that `main` resolves to `lib/index.mjs` and that `pnpm run build` produced `lib/` (build output is not committed).
-- **`dsh plugin add` rejects the package**: the host line must fall within `>=0.2.1-0 <0.3.0`; outside that range, grant an explicit exemption instead of force-installing an older core.
+- **`dsh plugin add` rejects the package**: the host line must fall within `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`; outside that range, grant an explicit exemption instead of force-installing an older core.
 - **An item never gets extracted**: check whether the matching `coverage.topics` entry is `hit: false`, and read `notes`; for a front appendix, confirm it is exactly a two-column table.
 - **It reports no readable table**: the file may not be a `.docx`, or the front appendix may not be a table; this tool performs no OCR on scans.
 - **The old `skipped` array**: that belongs to the rule-checker family; this package is an extractor and produces no `skipped` array — the equivalent information is in `coverage.topics` and `notes`.
@@ -273,7 +273,7 @@ Static evidence: `pnpm run verify:self-contained` and `pnpm run check:lockfile` 
 
 | Dimension | Status |
 |---|---|
-| Harness | `>=0.2.1-0 <0.3.0` (package.json `engines.dsh`); the `@deepseek-ai/dsh-tools` peer covers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` |
+| Harness | `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` (package.json `engines.dsh`); the `@deepseek-ai/dsh-tools` peer covers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | anywhere DSH runs (pure ESM; no native code, no network, no model call) |
 | Model | no model capability needed; extraction is fully local |

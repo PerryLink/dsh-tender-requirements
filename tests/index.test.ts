@@ -11,6 +11,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { compositionOf, extract, looksLikeValue, readCopies, readCount } from '../src/model.ts'
 import { buildPack, sentencesOf } from '../src/requirements.ts'
+import { rawDocxText } from '../src/raw-docx.ts'
 import { renderPack } from '../src/pack-report.ts'
 import { renderMarkdown } from '../src/report.ts'
 
@@ -165,8 +166,52 @@ describe('requirements pack', () => {
     for (const item of pack.items.filter((entry) => entry.category === 'reject-clause')) {
       expect(item.family, `${item.id} 没有 family`).toBeTruthy()
       expect(item.reasons.length, `${item.id} 没有理由`).toBeGreaterThan(0)
+      expect(item.categoryReason, `${item.id} 缺少分类依据`).toContain('命中废标措辞')
       expect(item.verification.matchMode).toBe('exact')
     }
+  })
+
+  it('records quote provenance honestly instead of claiming independent verification', () => {
+    for (const item of pack.items) {
+      expect(item.verification.quoteVerified).toBe(false)
+      expect(item.reasons.join('；')).not.toContain('未能在正文中逐字定位')
+      expect(item.verification.quoteSource).toBe(
+        item.category === 'reject-clause' ? 'extracted-paragraph' : 'front-appendix-row',
+      )
+    }
+  })
+
+  it('classifies front-appendix labels by topic', () => {
+    const headers = {
+      投标截止时间: '2026-11-20',
+      开标时间: '2026-11-20',
+      投标有效期: '90 日',
+      投标保证金: '5 万元',
+      最高限价: '1000 万元',
+      份数: '正本一份',
+      密封要求: '密封',
+      踏勘现场: '组织',
+      '澄清/答疑截止': '2026-11-10',
+      其他事项: '按招标文件',
+    }
+    const built = buildPack([], headers, { path: 'x', role: '主文件' }, {
+      plugin: 'dsh-tender-requirements',
+      version: '0.2.13',
+      rulesVersion: '2026.1',
+    })
+    const categories = Object.fromEntries(built.items.map((item) => [item.title, item.category]))
+    const reasons = Object.fromEntries(built.items.map((item) => [item.title, item.categoryReason]))
+    expect(reasons['投标截止时间']).toContain('时间/期限')
+    expect(reasons['投标保证金']).toContain('保证金')
+    expect(reasons['其他事项']).toContain('兜底')
+    expect(categories['投标截止时间']).toBe('timeline')
+    expect(categories['开标时间']).toBe('timeline')
+    expect(categories['投标有效期']).toBe('timeline')
+    expect(categories['投标保证金']).toBe('deposit')
+    expect(categories['最高限价']).toBe('qualification')
+    expect(categories['份数']).toBe('composition')
+    expect(categories['踏勘现场']).toBe('qualification')
+    expect(categories['澄清/答疑截止']).toBe('timeline')
   })
 
   it('reports each coverage topic as hit or explicitly not found', () => {
@@ -175,6 +220,39 @@ describe('requirements pack', () => {
       if (!topic.hit) expect(topic.note).toContain('不表示文件里没有')
     }
     expect(pack.coverage.topics.some((topic) => topic.hit)).toBe(true)
+  })
+
+  it('independently verifies clause quotes against the raw .docx XML when available', () => {
+    const rawText = rawDocxText(fixture('tender-sample.docx'))
+    expect(rawText).toBeTruthy()
+    const verifiedPack = buildPack(
+      extraction.paragraphs,
+      header,
+      { path: 'tender-sample.docx', role: '主文件' },
+      { plugin: 'dsh-tender-requirements', version: '0.2.13', rulesVersion: '2026.1' },
+      rawText,
+    )
+    for (const item of verifiedPack.items.filter((entry) => entry.category === 'reject-clause')) {
+      expect(item.verification.quoteVerified, item.id).toBe(true)
+      expect(item.reasons.join('；')).not.toContain('未能在原始文档 XML 中逐字定位')
+    }
+    for (const item of verifiedPack.items.filter((entry) => entry.category !== 'reject-clause')) {
+      expect(item.verification.quoteVerified).toBe(false)
+    }
+  })
+
+  it('downgrades a clause to C when the raw XML does not contain the quote', () => {
+    const forged = buildPack(
+      ['原则上，投标有效期不足的按无效投标处理。'],
+      {},
+      { path: 'x', role: '主文件' },
+      { plugin: 'dsh-tender-requirements', version: '0.2.13', rulesVersion: '2026.1' },
+      '完全不同的原始文档文本',
+    )
+    const item = forged.items.find((entry) => entry.category === 'reject-clause')
+    expect(item?.verification.quoteVerified).toBe(false)
+    expect(item?.tier).toBe('C')
+    expect(item?.reasons.join('；')).toContain('未能在原始文档 XML 中逐字定位')
   })
 
   it('renders queue C before the deliverable queues', () => {

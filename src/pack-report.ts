@@ -10,9 +10,9 @@
 import type { RequirementsPack, Tier } from './requirements.ts'
 
 const TIER_TITLE: Record<Tier, string> = {
-  A: 'A 交付 · 逐字校验通过，可一键确认',
+  A: 'A 交付 · 正文原句、位于约束章节、无修饰词',
   B: 'B 待确认 · 引文在，但证据弱一些',
-  C: 'C 必须处理 · 抽不出来或表述非绝对，必须人工补录',
+  C: 'C 必须处理 · 含非绝对表述或原文回验未通过，必须人工确认',
 }
 
 /**
@@ -35,7 +35,7 @@ export function renderPack(pack: RequirementsPack, source: string): string {
 
   if (!pack.deliverable) {
     lines.push('> ⚠️ **C 队列非空，本包不得作为正式交付物。**')
-    lines.push('> 下面 C 队列里的每一条都是「工具没能给出可信引文」的条款，')
+    lines.push('> 下面 C 队列里的每一条都含非绝对表述（如「原则上」）或未通过原始 .docx XML 回验；引文来自正文原句，但必须人工确认其效力；')
     lines.push('> 请人工补录或提供更清晰的版本后重新生成。在此之前，本清单不能当作完整的废标条款清单使用。')
     lines.push('')
   }

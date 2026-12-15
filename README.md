@@ -17,7 +17,7 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-tender-requirements?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-tender-requirements)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-tender-requirements/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-tender-requirements/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -45,7 +45,7 @@ dsh plugin --profile <name> add dsh-tender-requirements
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-flow-v5-light.svg" width="100%" alt="dsh-tender-requirements 结构图：左侧 .docx 经表格与段落两条读取面；上中为九项要点网格（6 检索到 / 3 未检索到）、组成清单 6 条与份数 1 正 4 副；下中为六族措辞经两道证据闸（逐字且无修饰、约束章节），前附表键值经虚线旁路直接入 A；右侧按报告顺序 C → A → B 排列三队列：C 必须处理 1（含「原则上」）、A 交付 8、B 待确认 2，C 非空故 deliverable=false；底部 COV-01…COV-10 覆盖网，6 命中 4 未命中。">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-tender-requirements/main/docs/assets/dsh-tender-requirements-flow-v5-light.svg" width="100%" alt="dsh-tender-requirements 结构图：左侧 .docx 经表格与段落两条读取面；上中为九项要点网格（6 检索到 / 3 未检索到）、组成清单 6 条与份数 1 正 4 副；下中为六族措辞经两道证据闸（正文原句且无修饰、约束章节），前附表键值经虚线旁路直接入 A；右侧按报告顺序 C → A → B 排列三队列：C 必须处理 1（含「原则上」）、A 交付 8、B 待确认 2，C 非空故 deliverable=false；底部 COV-01…COV-10 覆盖网，6 命中 4 未命中。">
 </picture>
 
 ## 三步上手
@@ -139,9 +139,9 @@ tender_requirements: <path> 中没有可读的表格；前附表通常是两列�
 
 | 队列 | 含义 | 进入条件 |
 |---|---|---|
-| A 交付 | 可逐字引用、位于约束性章节、无修饰词 | 命中六族关键词 + 位于投标人须知/评标办法一类章节，且不含修饰词 |
+| A 交付 | 正文原句、位于约束性章节、无修饰词 | 命中六族关键词 + 位于投标人须知/评标办法一类章节，且不含修饰词；引文由正文段落原样切分，提供原始 .docx 时还会从 `word/document.xml` 做独立逐字回验（`quoteVerified=true` 表示回验通过） |
 | B 待确认 | 引文在，但结构证据弱 | 命中六族关键词，但不在约束性章节 |
-| C 必须处理 | 抽不出来或表述非绝对 | 含「原则上/一般/可以/视情况/必要时/酌情」等修饰词，或无法逐字定位 |
+| C 必须处理 | 表述非绝对 | 含「原则上/一般/可以/视情况/必要时/酌情」等修饰词，或提供原始 .docx 时回验未通过；引文仍来自正文原句，但需人工确认其效力 |
 
 `deliverable` 只有在 C 为空时才为 `true`；三队列不是三个优先级，而是三种证据强度。
 
@@ -212,7 +212,7 @@ profile patch 覆盖示例：
 <details>
 <summary>C 队列为空才算完成，是什么意思？</summary>
 
-C 里是工具抽不出来或表述非绝对的条款；只要 C 非空，`deliverable` 就是 `false`，报告顶部写「未完成体检」。把 C 人工补录后再复跑，才谈得上完整。合并成一张清单会让工具在「只找到能引用的部分」时说「没有问题」，这正是三队列要避免的。
+C 里是含非绝对表述、或未能通过原始 .docx XML 回验、需要人工确认效力的条款；只要 C 非空，`deliverable` 就是 `false`，报告顶部写「未完成体检」。把 C 人工确认/补录后再复跑，才谈得上完整。合并成一张清单会让工具在「只找到能引用的部分」时说「没有问题」，这正是三队列要避免的。
 
 </details>
 
@@ -233,7 +233,7 @@ C 里是工具抽不出来或表述非绝对的条款；只要 C 非空，`deliv
 ## 排障
 
 - **装上了但工具不出现**：确认 `main` 指向 `lib/index.mjs`，且 `pnpm run build` 已产出 `lib/`（本包不在仓库里提交构建产物）。
-- **`dsh plugin add` 拒绝安装**：宿主版本要落在 `>=0.2.1-0 <0.3.0`；超出范围请显式授权豁免，不要强装旧核心。
+- **`dsh plugin add` 拒绝安装**：宿主版本要落在 `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`；超出范围请显式授权豁免，不要强装旧核心。
 - **某一项一直抽不到**：看返回的 `coverage.topics` 里对应话题是否 `hit: false`，以及 `notes`；若是前附表，确认它是恰好两列的表格。
 - **报「没有可读的表格」**：文件可能不是 `.docx`，或前附表不是表格；本工具不会对扫描件做 OCR。
 - **旧版提到的 `skipped` 数组**：那是规则检查器家族的输出；本包是抽取器，不产生 `skipped`，对应信息在 `coverage.topics` 与 `notes`。
@@ -281,7 +281,7 @@ C 里是工具抽不出来或表述非绝对的条款；只要 C 非空，`deliv
 
 | 维度 | 状态 |
 |---|---|
-| Harness | `>=0.2.1-0 <0.3.0`（package.json `engines.dsh`）；`@deepseek-ai/dsh-tools` peer 覆盖 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` |
+| Harness | `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`（package.json `engines.dsh`）；`@deepseek-ai/dsh-tools` peer 覆盖 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 任何 DSH 可运行处（纯 ESM；无原生代码、无网络、无模型调用） |
 | 模型 | 不需要模型能力；抽取完全在本地完成 |

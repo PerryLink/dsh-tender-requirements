@@ -7,12 +7,14 @@
  * be extracted at all. Collapsing those into one list is how a tool ends up
  * claiming a document is clean when it is only unchecked.
  *
- *   A 交付    verified verbatim, structurally plausible, no hedge word
+ *   A 交付    extracted as an exact slice of a paragraph, structurally plausible, no hedge word
  *   B 待确认  quoted but the evidence is thinner — scattered, weak family, partly matched
- *   C 必须处理  not quotable, hedged, or referenced elsewhere — a human must supply it
+ *   C 必须处理  hedged / not an absolute statement — a human must confirm it
  *
- * C is a gate: while it is non-empty the pack is marked 未完成体检 and must not be
- * presented as a delivered check.
+ * Quotes are verbatim slices of the extracted body text by construction; the pack
+ * does not claim an independent check against the original .docx. C is a gate:
+ * while it is non-empty the pack is marked 未完成体检 and must not be presented as
+ * a delivered check.
  */
 
 /** A queue a requirement falls into. */
@@ -28,13 +30,27 @@ export type Family = 'reject' | 'invalid' | 'refuse' | 'deviation' | 'disqualify
 export interface PackItem {
   id: string
   category: Category
+  /** Why the label/clause was put in this category (heuristic evidence). */
+  categoryReason: string
   /** Only reject clauses carry a family. */
   family?: Family
   title: string
   /** The sentence as it appears in the document. */
   quote: string
   source: { file: string; paragraph: number }
-  verification: { matchMode: 'exact'; quoteVerified: boolean }
+  verification: {
+    /** How the quoted text was obtained from the extracted source. */
+    matchMode: 'exact'
+    /** Exact slice of an extracted paragraph, or a key/value pair from a front-appendix row. */
+    quoteSource: 'extracted-paragraph' | 'front-appendix-row'
+    /**
+     * True only when the quote was matched against text read independently
+     * from the original .docx's word/document.xml; false when no raw text was
+     * supplied or the match failed. Front-appendix pairs are constructed, so
+     * they stay false.
+     */
+    quoteVerified: boolean
+  }
   tier: Tier
   reasons: string[]
   whoseRisk: 'bidder' | 'buyer'
@@ -103,6 +119,16 @@ const COVERAGE_TOPICS: { id: string; topic: string; test: RegExp }[] = [
   { id: 'COV-10', topic: '澄清与修改的效力', test: /澄清|修改|补遗|答疑/u },
 ]
 
+/** Classify a front-appendix header label into the pack's category vocabulary. */
+function headerCategory(key: string): { category: Category; reason: string } {
+  if (key.includes('保证金')) return { category: 'deposit', reason: '标签含「保证金」' }
+  if (/(截止|时间|有效期|日期)/u.test(key)) return { category: 'timeline', reason: '标签含时间/期限词' }
+  if (/(限价|控制价|预算)/u.test(key)) return { category: 'qualification', reason: '标签含限价/预算词' }
+  if (/(踏勘|现场|考察)/u.test(key)) return { category: 'qualification', reason: '标签含现场/踏勘词' }
+  if (/(份数|组成|密封|文件)/u.test(key)) return { category: 'composition', reason: '标签含份数/组成词' }
+  return { category: 'composition', reason: '未命中专门类别关键词，按 composition 兜底' }
+}
+
 /** Split a paragraph into sentence-like units. */
 export function sentencesOf(paragraph: string): string[] {
   return paragraph
@@ -153,6 +179,8 @@ function titleOf(sentence: string, anchor: number): string {
  * @param header - the front-appendix values already extracted.
  * @param source - file name and role, for the pack's provenance.
  * @param generator - plugin name and versions.
+ * @param rawText - optional text extracted independently from the .docx's word/document.xml;
+ *   when present, clause quotes are checked against it.
  * @returns the pack, with the three queues already counted.
  */
 export function buildPack(
@@ -160,10 +188,13 @@ export function buildPack(
   header: Record<string, unknown>,
   source: { path: string; role: string },
   generator: { plugin: string; version: string; rulesVersion: string },
+  rawText?: string,
 ): RequirementsPack {
   const items: PackItem[] = []
   const notes: string[] = []
   let sequence = 0
+  const normalise = (text: string): string => text.replace(/\s+/gu, '')
+  const rawNormalised = rawText === undefined ? undefined : normalise(rawText)
 
   paragraphs.forEach((paragraph, paragraphIndex) => {
     // A section heading carries the structural signal for the sentences under it.
@@ -174,22 +205,23 @@ export function buildPack(
       sequence++
       const hedged = HEDGES.filter((hedge) => sentence.includes(hedge))
       const inBindingSection = heading || BINDING_SECTIONS.some((marker) => sentence.includes(marker))
-      const verified = paragraphs.some((text) => text.includes(sentence))
       const reasons: string[] = [`命中「${clause.word}」族（${clause.family}）`]
       if (inBindingSection) reasons.push('位于投标人须知/评标办法一类章节')
       else reasons.push('未在章节标题里找到定位线索')
       if (hedged.length > 0) reasons.push(`含修饰词「${hedged.join('、')}」，非绝对表述`)
-      if (!verified) reasons.push('未能在正文中逐字定位')
+      const verified = rawNormalised === undefined ? false : rawNormalised.includes(normalise(sentence))
+      if (rawNormalised !== undefined && !verified) reasons.push('未能在原始文档 XML 中逐字定位')
 
-      const tier: Tier = !verified || hedged.length > 0 ? 'C' : inBindingSection ? 'A' : 'B'
+      const tier: Tier = hedged.length > 0 || (rawNormalised !== undefined && !verified) ? 'C' : inBindingSection ? 'A' : 'B'
       items.push({
         id: `TRQ-REJ-${String(sequence).padStart(3, '0')}`,
         category: 'reject-clause',
+        categoryReason: `命中废标措辞「${clause.word}」（${clause.family} 族）`,
         family: clause.family,
         title: titleOf(sentence, clause.index),
         quote: sentence,
         source: { file: source.path, paragraph: paragraphIndex + 1 },
-        verification: { matchMode: 'exact', quoteVerified: verified },
+        verification: { matchMode: 'exact', quoteSource: 'extracted-paragraph', quoteVerified: verified },
         tier,
         reasons,
         whoseRisk: 'bidder',
@@ -205,15 +237,17 @@ export function buildPack(
   for (const [key, value] of Object.entries(header)) {
     if (typeof value !== 'string' || value.trim() === '') continue
     sequence++
+    const category = headerCategory(key)
     items.push({
       id: `TRQ-HDR-${String(sequence).padStart(3, '0')}`,
-      category: key.includes('保证金') ? 'deposit' : key.includes('时间') ? 'timeline' : 'composition',
+      category: category.category,
+      categoryReason: category.reason,
       title: key,
       quote: `${key}：${value}`,
       source: { file: source.path, paragraph: 0 },
-      verification: { matchMode: 'exact', quoteVerified: true },
+      verification: { matchMode: 'exact', quoteSource: 'front-appendix-row', quoteVerified: false },
       tier: 'A',
-      reasons: ['前附表两列表格中的键值对，取值逐字来自表格'],
+      reasons: ['前附表两列表格中的键值对：键与值分别取自表格两列，引文由两者拼接而成'],
       whoseRisk: 'bidder',
       flags: [],
       review: { state: 'pending' },
@@ -241,7 +275,7 @@ export function buildPack(
     c: items.filter((item) => item.tier === 'C').length,
   }
 
-  if (queues.c > 0) notes.push(`C 队列有 ${queues.c} 条：抽不出来的条款必须人工补录，在此之前本包不算完成体检`)
+  if (queues.c > 0) notes.push(`C 队列有 ${queues.c} 条：含非绝对表述或未通过原始文档 XML 回验的条款必须人工确认，在此之前本包不算完成体检`)
   const unhit = coverage.filter((topic) => !topic.hit)
   if (unhit.length > 0) notes.push(`覆盖网有 ${unhit.length} 个话题未命中，请在报告里逐条确认`)
   notes.push('只解析了主文件；澄清、补遗、答疑纪要是招标文件的组成部分，本包不合并')

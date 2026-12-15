@@ -6,7 +6,7 @@
 
 # dsh-tender-requirements
 
-Current version `0.2.14`.
+Current version `0.2.15`.
 
 **Turn one tender document into a reviewable checklist — every item says what was retrieved and what is still missing.**
 
@@ -49,7 +49,7 @@ dsh plugin --profile <name> add dsh-tender-requirements
 1. **Install** (npm channel; git and tarball also work):
 
    ```sh
-   # npm channel (npm release lag: registry latest=0.2.7 (as of 2026-12-14); local version 0.2.14 is published as a GitHub Release, npm channel follow-up pending)
+   # npm channel (npm release lag: registry latest=0.2.7 (as of 2026-12-14); local version 0.2.15 is published as a GitHub Release, npm channel follow-up pending)
    dsh plugin --profile web add dsh-tender-requirements
    # git channel (latest main)
    dsh plugin --profile web add github:PerryLink/dsh-tender-requirements

@@ -6,7 +6,7 @@
 
 # dsh-tender-requirements
 
-वर्तमान संस्करण `0.2.13`।
+वर्तमान संस्करण `0.2.14`।
 
 **एक निविदा दस्तावेज़ को समीक्षा-योग्य चेकलिस्ट में बदलें — हर मद बताती है क्या मिला और क्या अभी बाकी है।**
 
@@ -53,7 +53,7 @@ dsh plugin --profile <name> add dsh-tender-requirements
 1. **इंस्टॉल करें** (npm चैनल; git और tarball भी चलते हैं):
 
    ```sh
-   # npm चैनल (npm प्रकाशन विलंब: registry latest=0.2.7 (2026-12-14 तक); स्थानीय संस्करण 0.2.13 GitHub Release के रूप में प्रकाशित है, npm चैनल बहाल होने पर आगे बढ़ाया जाएगा)
+   # npm चैनल (npm प्रकाशन विलंब: registry latest=0.2.7 (2026-12-14 तक); स्थानीय संस्करण 0.2.14 GitHub Release के रूप में प्रकाशित है, npm चैनल बहाल होने पर आगे बढ़ाया जाएगा)
    dsh plugin --profile web add dsh-tender-requirements
    # git चैनल (नवीनतम main)
    dsh plugin --profile web add github:PerryLink/dsh-tender-requirements

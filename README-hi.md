@@ -6,13 +6,13 @@
 
 # dsh-tender-requirements
 
-वर्तमान संस्करण `0.2.15`।
+वर्तमान संस्करण `0.2.16`।
 
 **एक निविदा दस्तावेज़ को समीक्षा-योग्य चेकलिस्ट में बदलें — हर मद बताती है क्या मिला और क्या अभी बाकी है।**
 
 निविदा प्रबंधकों और एजेंटों के लिए स्थानीय एक्सट्रैक्टर: `.docx` का अग्र-परिशिष्ट और मुख्य भाग पढ़कर समय-सीमा, जमानत, वैधता, उच्चतम सीमा, निविदा संरचना और मूल/प्रतियों की संख्या बताता है, फिर सबको तीन कतारों — सौंपी गई / पुष्टि बाकी / अनिवार्य रूप से निपटाना है — में रखता है।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -53,7 +53,7 @@ dsh plugin --profile <name> add dsh-tender-requirements
 1. **इंस्टॉल करें** (npm चैनल; git और tarball भी चलते हैं):
 
    ```sh
-   # npm चैनल (npm प्रकाशन विलंब: registry latest=0.2.7 (2026-12-14 तक); स्थानीय संस्करण 0.2.15 GitHub Release के रूप में प्रकाशित है, npm चैनल बहाल होने पर आगे बढ़ाया जाएगा)
+   # npm चैनल (npm प्रकाशन विलंब: registry latest=0.2.7 (2026-12-14 तक); स्थानीय संस्करण 0.2.16 GitHub Release के रूप में प्रकाशित है, npm चैनल बहाल होने पर आगे बढ़ाया जाएगा)
    dsh plugin --profile web add dsh-tender-requirements
    # git चैनल (नवीनतम main)
    dsh plugin --profile web add github:PerryLink/dsh-tender-requirements

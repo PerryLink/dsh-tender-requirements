@@ -196,7 +196,7 @@ describe('requirements pack', () => {
     }
     const built = buildPack([], headers, { path: 'x', role: '主文件' }, {
       plugin: 'dsh-tender-requirements',
-      version: '0.2.15',
+      version: '0.2.16',
       rulesVersion: '2026.1',
     })
     const categories = Object.fromEntries(built.items.map((item) => [item.title, item.category]))
@@ -229,7 +229,7 @@ describe('requirements pack', () => {
       extraction.paragraphs,
       header,
       { path: 'tender-sample.docx', role: '主文件' },
-      { plugin: 'dsh-tender-requirements', version: '0.2.15', rulesVersion: '2026.1' },
+      { plugin: 'dsh-tender-requirements', version: '0.2.16', rulesVersion: '2026.1' },
       rawText,
     )
     for (const item of verifiedPack.items.filter((entry) => entry.category === 'reject-clause')) {
@@ -246,7 +246,7 @@ describe('requirements pack', () => {
       ['原则上，投标有效期不足的按无效投标处理。'],
       {},
       { path: 'x', role: '主文件' },
-      { plugin: 'dsh-tender-requirements', version: '0.2.15', rulesVersion: '2026.1' },
+      { plugin: 'dsh-tender-requirements', version: '0.2.16', rulesVersion: '2026.1' },
       '完全不同的原始文档文本',
     )
     const item = forged.items.find((entry) => entry.category === 'reject-clause')

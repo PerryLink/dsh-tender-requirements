@@ -6,13 +6,13 @@
 
 # dsh-tender-requirements
 
-Versão atual `0.2.15`.
+Versão atual `0.2.16`.
 
 **Transforma um caderno de encargos numa lista de pontos revisável: cada item diz o que foi recuperado e o que falta.**
 
 Um extrator local para responsáveis de proposta e agentes de licitação: lê o anexo inicial e o corpo de um `.docx`, reporta prazo, garantia, validade, teto, composição da proposta e número de originais e cópias, e empacota tudo nas filas entregue / a confirmar / a resolver.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -53,7 +53,7 @@ dsh plugin --profile <name> add dsh-tender-requirements
 1. **Instale** (canal npm; git e tarball também funcionam):
 
    ```sh
-   # canal npm (atraso de publicação no npm: latest do registry=0.2.7 (em 2026-12-14); a versão local 0.2.15 está publicada como GitHub Release, pendente da recuperação do canal npm)
+   # canal npm (atraso de publicação no npm: latest do registry=0.2.7 (em 2026-12-14); a versão local 0.2.16 está publicada como GitHub Release, pendente da recuperação do canal npm)
    dsh plugin --profile web add dsh-tender-requirements
    # canal git (main mais recente)
    dsh plugin --profile web add github:PerryLink/dsh-tender-requirements

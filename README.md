@@ -6,13 +6,13 @@
 
 # dsh-tender-requirements
 
-当前版本 `0.2.15`。
+当前版本 `0.2.16`。
 
 **把一份招标文件拆成可复核的要点清单——每一项都告诉你检索到什么、还缺什么。**
 
 面向投标专员与招标代理的本地抽取插件：读 `.docx` 的前附表与正文，给出时间、保证金、有效期、最高限价、投标文件组成和正副本份数，再按「可交付 / 待确认 / 必须处理」三队列装进 RequirementsPack。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -53,7 +53,7 @@ dsh plugin --profile <name> add dsh-tender-requirements
 1. **安装**（npm 通道；也可从 git 或 tarball 装）：
 
    ```sh
-   # npm 通道（npm 发布滞后：registry latest=0.2.7，截至 2026-12-14；本地版本 0.2.15 已发布 GitHub Release，待 npm 通道恢复后跟进）
+   # npm 通道（npm 发布滞后：registry latest=0.2.7，截至 2026-12-14；本地版本 0.2.16 已发布 GitHub Release，待 npm 通道恢复后跟进）
    dsh plugin --profile web add dsh-tender-requirements
    # git 通道（最新 main）
    dsh plugin --profile web add github:PerryLink/dsh-tender-requirements

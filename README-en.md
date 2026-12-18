@@ -6,13 +6,13 @@
 
 # dsh-tender-requirements
 
-Current version `0.2.15`.
+Current version `0.2.16`.
 
 **Turn one tender document into a reviewable checklist — every item says what was retrieved and what is still missing.**
 
 A local extractor for bid managers and tender agents: read the front appendix and body of a `.docx`, report the deadline, deposit, validity, ceiling, bid composition and copy counts, then pack them into the delivered / needs-confirmation / must-handle queues.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -49,7 +49,7 @@ dsh plugin --profile <name> add dsh-tender-requirements
 1. **Install** (npm channel; git and tarball also work):
 
    ```sh
-   # npm channel (npm release lag: registry latest=0.2.7 (as of 2026-12-14); local version 0.2.15 is published as a GitHub Release, npm channel follow-up pending)
+   # npm channel (npm release lag: registry latest=0.2.7 (as of 2026-12-14); local version 0.2.16 is published as a GitHub Release, npm channel follow-up pending)
    dsh plugin --profile web add dsh-tender-requirements
    # git channel (latest main)
    dsh plugin --profile web add github:PerryLink/dsh-tender-requirements

@@ -6,7 +6,7 @@
 
 # dsh-tender-requirements
 
-Versión actual `0.2.16`.
+Versión actual `0.2.17`.
 
 **Convierte un pliego de licitación en una lista de puntos revisable: cada elemento dice qué se recuperó y qué falta.**
 
@@ -53,7 +53,7 @@ dsh plugin --profile <name> add dsh-tender-requirements
 1. **Instala** (canal npm; también valen git y tarball):
 
    ```sh
-   # canal npm (retraso de publicación en npm: latest del registry=0.2.7 (a 2026-12-14); la versión local 0.2.16 está publicada como GitHub Release, pendiente de la recuperación del canal npm)
+   # canal npm (retraso de publicación en npm: latest del registry=0.2.7 (a 2026-12-14); la versión local 0.2.17 está publicada como GitHub Release, pendiente de la recuperación del canal npm)
    dsh plugin --profile web add dsh-tender-requirements
    # canal git (última main)
    dsh plugin --profile web add github:PerryLink/dsh-tender-requirements

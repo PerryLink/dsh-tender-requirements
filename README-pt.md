@@ -6,7 +6,7 @@
 
 # dsh-tender-requirements
 
-Versão atual `0.2.17`.
+Versão atual `0.2.18`.
 
 **Transforma um caderno de encargos numa lista de pontos revisável: cada item diz o que foi recuperado e o que falta.**
 
@@ -53,7 +53,7 @@ dsh plugin --profile <name> add dsh-tender-requirements
 1. **Instale** (canal npm; git e tarball também funcionam):
 
    ```sh
-   # canal npm (atraso de publicação no npm: latest do registry=0.2.7 (em 2026-12-14); a versão local 0.2.17 está publicada como GitHub Release, pendente da recuperação do canal npm)
+   # canal npm (atraso de publicação no npm: latest do registry=0.2.7 (em 2026-12-14); a versão local 0.2.18 está publicada como GitHub Release, pendente da recuperação do canal npm)
    dsh plugin --profile web add dsh-tender-requirements
    # canal git (main mais recente)
    dsh plugin --profile web add github:PerryLink/dsh-tender-requirements

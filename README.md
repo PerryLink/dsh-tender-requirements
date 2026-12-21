@@ -6,7 +6,7 @@
 
 # dsh-tender-requirements
 
-当前版本 `0.2.17`。
+当前版本 `0.2.18`。
 
 **把一份招标文件拆成可复核的要点清单——每一项都告诉你检索到什么、还缺什么。**
 
@@ -53,7 +53,7 @@ dsh plugin --profile <name> add dsh-tender-requirements
 1. **安装**（npm 通道；也可从 git 或 tarball 装）：
 
    ```sh
-   # npm 通道（npm 发布滞后：registry latest=0.2.7，截至 2026-12-14；本地版本 0.2.17 已发布 GitHub Release，待 npm 通道恢复后跟进）
+   # npm 通道（npm 发布滞后：registry latest=0.2.7，截至 2026-12-14；本地版本 0.2.18 已发布 GitHub Release，待 npm 通道恢复后跟进）
    dsh plugin --profile web add dsh-tender-requirements
    # git 通道（最新 main）
    dsh plugin --profile web add github:PerryLink/dsh-tender-requirements

@@ -64,7 +64,7 @@ Configura `timeoutMs` (predeterminado `120000` ms) en `cordis.patch.yml`. Las de
 ## Compatibilidad
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · Depende de `dsh-table-ingest ^0.2.1`
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · Depende de `dsh-table-ingest ^0.2.1`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

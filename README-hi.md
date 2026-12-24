@@ -64,7 +64,7 @@ dsh plugin --profile <name> add dsh-tender-requirements
 ## संगतता
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · `dsh-table-ingest ^0.2.1` पर निर्भर
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · `dsh-table-ingest ^0.2.1` पर निर्भर
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

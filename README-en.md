@@ -20,6 +20,13 @@ Extract key requirements from tender `.docx` documents: 9 front-sheet fields, bi
 dsh plugin --profile <name> add dsh-tender-requirements
 ```
 
+### Try this first after install
+
+> 用自带样例抽取招标文件要点，告诉我检索到几项、缺几项、组成清单有多少条。
+
+*(Bundled sample: `samples/quickstart/input/tender-sample.docx`)*
+
+
 ### 2. Run with the bundled sample
 
 Ask DeepSeek Harness in chat:

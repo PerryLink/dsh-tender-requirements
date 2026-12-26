@@ -10,6 +10,7 @@ import { buildPack } from './requirements.ts'
 import { renderPack } from './pack-report.ts'
 import { VERSION, RULES_VERSION } from './version.ts'
 import { rawDocxText } from './raw-docx.ts'
+import { registerPluginSkill } from './skill.ts'
 
 export const name = 'dsh-tender-requirements'
 export const inject = ['tools']
@@ -25,6 +26,16 @@ export const TOOL_NAME = 'tender_requirements'
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
+  (ctx as { inject?: (deps: string[], cb: (skillCtx: { effect?: (fn: () => () => void, label?: string) => void }) => void) => void }).inject?.(['skills'], (skillCtx) => {
+    if (typeof skillCtx.effect === 'function') {
+      skillCtx.effect(() => {
+        const dispose = registerPluginSkill(skillCtx)
+        return () => dispose?.()
+      }, 'tender-requirements.skill')
+    } else {
+      registerPluginSkill(skillCtx)
+    }
+  })
   return ctx.tools.register(
     defineTool({
       name: TOOL_NAME,

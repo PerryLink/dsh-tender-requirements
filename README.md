@@ -8,6 +8,11 @@
 
 ![dsh-tender-requirements 工具卡片](docs/assets/dsh-tender-requirements-tool-card-2026-12-13.png)
 
+
+### 装完后第一句试试
+
+> 用自带样例抽取招标文件要点，告诉我检索到几项、缺几项、组成清单有多少条。
+
 ## 简介
 
 `dsh-tender-requirements` 是面向投标团队与招采合规审核的 DeepSeek Harness（DSH）只读分析插件。它基于 `dsh-table-ingest` 解析招标文件 `.docx`，结构化提取投标人须知前附表与正文段落中的关键时间、保证金及投标文件组成要求，并将全篇废标/否决条款按处理优先级分流至 A/B/C 三个队列，同时逐项报告是否检索到，避免遗漏实质性响应条款。
@@ -29,6 +34,11 @@ dsh plugin --profile <name> add dsh-tender-requirements
 插件将解析自带样例 `samples/quickstart/input/tender-sample.docx`，输出 9 项关键字段检索状态、投标文件组成清单、A/B/C 三队列分流结果与主题覆盖网。
 
 ![dsh-tender-requirements 快速上手示例](docs/assets/quickstart.png)
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -64,7 +74,7 @@ dsh plugin --profile <name> add dsh-tender-requirements
 ## 兼容性
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 依赖 `dsh-table-ingest ^0.2.1`
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 依赖 `dsh-table-ingest ^0.2.1`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

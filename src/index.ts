@@ -11,6 +11,7 @@ import { renderPack } from './pack-report.ts'
 import { VERSION, RULES_VERSION } from './version.ts'
 import { rawDocxText } from './raw-docx.ts'
 import { registerPluginSkill } from './skill.ts'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 export const name = 'dsh-tender-requirements'
 export const inject = ['tools']
@@ -26,11 +27,10 @@ export const TOOL_NAME = 'tender_requirements'
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
-  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  const fiberSignal = fiber?.signal
-  if (fiber?.isDisposed || fiberSignal?.aborted) return () => {}
+  if (!isFiberLive(ctx)) return () => {}
+  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
   ;(ctx as { inject?: (deps: string[], cb: (skillCtx: { fiber?: { isDisposed?: boolean; signal?: AbortSignal }; effect?: (fn: () => () => void, label?: string) => void }) => void) => void }).inject?.(['skills'], (skillCtx) => {
-    if (skillCtx.fiber?.isDisposed || skillCtx.fiber?.signal?.aborted) return
+    if (!isFiberLive(skillCtx)) return
     if (typeof skillCtx.effect === 'function') {
       skillCtx.effect(() => {
         const dispose = registerPluginSkill(skillCtx)

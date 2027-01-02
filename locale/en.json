@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Tender requirements",
-    "description": "Turn one tender document into a reviewable checklist — every item says what was retrieved and what is still missing."
+    "description": "Turn one tender document into a reviewable checklist — every item says what was retrieved and what is still missing.",
+    "detail": "docs/MARKET-en.md"
   }
 }
